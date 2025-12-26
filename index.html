@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>رسالة خاصة</title>
+    <style>
+        body {
+            background: #111;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        /* صفحة الدخول */
+        #login {
+            margin: 100px auto;
+            width: 400px;
+            background: #222;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.1);
+        }
+        
+        #login h1 {
+            color: white;
+            margin-bottom: 30px;
+        }
+        
+        #password {
+            width: 80%;
+            padding: 15px;
+            font-size: 18px;
+            border: 2px solid #444;
+            border-radius: 5px;
+            background: #333;
+            color: white;
+            text-align: center;
+        }
+        
+        #enterBtn {
+            background: white;
+            color: black;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        #error {
+            color: red;
+            margin-top: 10px;
+            height: 20px;
+        }
+        
+        /* الصفحة السرية */
+        #secret {
+            display: none;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        .header {
+            background: #222;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 36px;
+        }
+        
+        /* العداد */
+        .counter-box {
+            background: #000;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px auto;
+            border: 2px solid #444;
+            max-width: 600px;
+        }
+        
+        .counter-title {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .counter-numbers {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .counter-item {
+            background: #222;
+            padding: 15px;
+            border-radius: 8px;
+            min-width: 100px;
+        }
+        
+        .counter-value {
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+            display: block;
+        }
+        
+        .counter-label {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        
+        .content-box {
+            background: #222;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            color: white;
+            margin: 20px 0;
+        }
+        
+        #ourPhoto {
+            width: 300px;
+            height: 300px;
+            border: 5px solid white;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+        
+        audio {
+            width: 300px;
+            margin: 20px 0;
+        }
+        
+        .message {
+            font-size: 20px;
+            line-height: 1.6;
+            color: #ddd;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- صفحة الدخول -->
+<div id="login">
+    <h1>🔐 رسالة سرية</h1>
+    <p>أدخل اسم صديقتك للدخول:</p>
+    <input type="text" id="password" placeholder="اكتب الاسم هنا">
+    <br>
+    <button id="enterBtn" onclick="enter()">فتح الرسالة 🔓</button>
+    <div id="error"></div>
+</div>
+
+<!-- الصفحة السرية -->
+<div id="secret">
+    <div class="header">
+        <h1>مرحباً يا <span id="herName">حبيبتي</span>! ❤️</h1>
+        <p style="color: #ccc; font-size: 18px; margin-top: 10px;">
+            منذ أول يوم عرفتك فيه، وكل ثانية معك ثمينة
+        </p>
+    </div>
+    
+    <!-- العداد -->
+    <div class="counter-box">
+        <div class="counter-title">⏳ الوقت الذي أمضيته معي:</div>
+        <div class="counter-numbers">
+            <div class="counter-item">
+                <span class="counter-value" id="years">0</span>
+                <span class="counter-label">سنوات</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="months">0</span>
+                <span class="counter-label">شهور</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="days">0</span>
+                <span class="counter-label">أيام</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="hours">0</span>
+                <span class="counter-label">ساعات</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="minutes">0</span>
+                <span class="counter-label">دقائق</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-value" id="seconds">0</span>
+                <span class="counter-label">ثواني</span>
+            </div>
+        </div>
+        <p style="color: #aaa; margin-top: 15px; font-size: 14px;">
+            هذا العداد يحسب من تاريخنا الأول: <span id="startDate">2025-6-26</span>
+        </p>
+    </div>
+    
+    <div class="content-box">
+        <h2>🎵 أغانينا الخاصة</h2>
+        <audio controls autoplay>
+            <source src="song.mp3" type="audio/mpeg">
+            المتصفح لا يدعم الصوت
+        </audio>
+        <p>الموسيقى راح تشتغل تلقائياً</p>
+    </div>
+    
+    <div class="content-box">
+        <h2>📸 صورنا</h2>
+        <img id="ourPhoto" src="photo.jpg" alt="صورتنا">
+        <p>صورتنا سوا</p>
+    </div>
+    
+    <div class="content-box">
+        <h2>💌 رسالتي لك</h2>
+        <div class="message">
+           مش عارف اقولك ايه بس انت الشخص اللي ممكن امانله.<br>
+         انتِ الوحيده اللي ممكن اقول عليها صدقتي من غير تفكير من غير حاجه انا بجي و اقول كل اللي في نفسي و انا مش خايف من حكم او توبيخ او اي حاجه  تضيقني <br>
+            أنتِ الأكثر تميزاً في حياتي.<br><br>
+            شكرا علي وجودك ❤️
+        </div>
+    </div>
+    
+    <div class="footer">
+        صنعت بكل حب من أجلك<br>
+        ❤️
+    </div>
+</div>
+
+<script>
+    // الباسورد - غير اسم صديقتك هنا
+    var correctPassword = "حوبتي";
+    
+    // تاريخ أول يوم لك معها - غير التاريخ هنا!
+    var startDate = new Date("2025-06-26"); // غير هذا التاريخ
+    
+    function updateCounter() {
+        var now = new Date();
+        var diff = now - startDate; // الفرق بالملي ثانية
+        
+        // حساب السنوات
+        var years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+        
+        // حساب الشهور
+        var months = Math.floor(diff / (1000 * 60 * 60 * 24 * 30.44)) % 12;
+        
+        // حساب الأيام
+        var days = Math.floor(diff / (1000 * 60 * 60 * 24)) % 30;
+        
+        // حساب الساعات
+        var hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+        
+        // حساب الدقائق
+        var minutes = Math.floor(diff / (1000 * 60)) % 60;
+        
+        // حساب الثواني
+        var seconds = Math.floor(diff / 1000) % 60;
+        
+        // تحديث القيم في الصفحة
+        document.getElementById("years").textContent = years;
+        document.getElementById("months").textContent = months;
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+        
+        // تحديث التاريخ
+        document.getElementById("startDate").textContent = 
+            startDate.toLocaleDateString('ar-EG', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+    }
+    
+    function enter() {
+        var userInput = document.getElementById("password").value;
+        var error = document.getElementById("error");
+        
+        if(userInput === correctPassword) {
+            // نجاح الدخول
+            document.getElementById("login").style.display = "none";
+            document.getElementById("secret").style.display = "block";
+            document.getElementById("herName").textContent = userInput;
+            
+            // تشغيل العداد
+            updateCounter();
+            setInterval(updateCounter, 1000); // تحديث كل ثانية
+            
+            // تشغيل الموسيقى
+            setTimeout(function() {
+                var audio = document.querySelector('audio');
+                audio.play().catch(function(e) {
+                    console.log("انقر على الصفحة لتشغيل الموسيقى");
+                });
+            }, 500);
+            
+        } else {
+            error.textContent = "⚠️ الاسم غير صحيح! حاول مرة أخرى.";
+        }
+    }
+    
+    // للدخول بالضغط على Enter
+    document.getElementById("password").addEventListener("keyup", function(event) {
+        if (event.key === "Enter") {
+            enter();
+        }
+    });
+    
+    // عند فتح الصفحة، ركز على خانة الإدخال
+    document.getElementById("password").focus();
+</script>
+
+</body>
+</html>
